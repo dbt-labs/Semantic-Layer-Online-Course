@@ -121,24 +121,7 @@ models:
           - name: order_cost
             filter: |
               {{Dimension('order_id__is_food_order')}} = True
-      - name: "cumulative_order_amount"
-        label: "cumulative_order_amount"    
-        description: "The cumulative value of all orders"
-        type: cumulative
-        input_metric: order_total
-        
-      - name: "cumulative_order_ammount_l1m"
-        label: "cumulative_order_ammount_l1m"    
-        description: "Trailing 1 month cumulative order amount"
-        type: cumulative
-        input_metric: order_total
-        window: 1 month
-      - name: "cumulative_order_amount_mtd"
-        label: "cumulative_order_amount_mtd"    
-        description: "The month to date value of all orders"
-        type: cumulative
-        input_metric: order_total
-        grain_to_date: month
+
 
 
  #CUMULATIVE METRICS 
