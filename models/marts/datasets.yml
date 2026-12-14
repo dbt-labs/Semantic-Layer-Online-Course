@@ -1,0 +1,30 @@
+datasets:
+  - name: orders
+    source:
+      location: shop.orders
+      columns:
+        - name: customer_id
+        - name: gross
+        - name: discount
+        - name: order_id
+        - name: sold_at
+    calculations:
+# mf-note-1
+      - name: net
+        expr: gross - discount
+# mf-note-2
+      - name: revenue
+        expr: SUM(net)
+    relationships:
+# mf-note-3
+      - name: customer
+        target: profiles
+        key: [{ name: id, expr: customer_id }]
+    primary_key: [order_id]
+  - name: profiles
+    source:
+      location: shop.profiles
+      columns:
+        - name: id
+        - name: plan
+    primary_key: [id]
